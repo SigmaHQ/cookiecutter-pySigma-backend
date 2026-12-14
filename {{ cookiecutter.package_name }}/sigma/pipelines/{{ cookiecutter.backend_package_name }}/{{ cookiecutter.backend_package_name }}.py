@@ -7,7 +7,12 @@ from sigma.processing.pipeline import ProcessingItem, ProcessingPipeline, QueryP
 from sigma.processing.finalization import ConcatenateQueriesFinalizer
 
 # TODO: the following code is just an example extend/adapt as required.
-# See https://sigmahq-pysigma.readthedocs.io/en/latest/Processing_Pipelines.html for further documentation.
+# Documentation and resources for processing pipelines:
+# * pySigma guide "Writing Processing Pipelines": https://sigmahq-pysigma.readthedocs.io/en/latest/guides/processing_pipelines.html
+# * Available transformations: https://sigmahq-pysigma.readthedocs.io/en/latest/reference/transformations.html
+# * Processing pipeline reference: https://sigmahq-pysigma.readthedocs.io/en/latest/reference/processing.html
+# * Sigma documentation on pipelines: https://sigmahq.io/docs/digging-deeper/pipelines.html
+# * Field names used in SigmaHQ rules (taxonomy): https://sigmahq.io/sigma-specification/specification/sigma-appendix-taxonomy.html
 
 @Pipeline
 def {{ cookiecutter.backend_package_name }}_pipeline() -> ProcessingPipeline:        # Processing pipelines should be defined as functions that return a ProcessingPipeline object.

@@ -4,6 +4,7 @@ from sigma.backends.{{ cookiecutter.backend_package_name }} import {{ cookiecutt
 from tests.test_backend_{{ cookiecutter.backend_package_name }} import {{ cookiecutter.backend_package_name }}_backend
 
 # Correlation tests - delete whole file if your backend doesn't supports correlation rules.
+# Sigma correlation rules specification: https://sigmahq.io/sigma-specification/specification/sigma-correlation-rules-specification.html
 def test_event_count_correlation_rule_stats_query({{ cookiecutter.backend_package_name }}_backend : {{ cookiecutter.backend_class_name }}):
     correlation_rule = SigmaCollection.from_yaml(
         """
