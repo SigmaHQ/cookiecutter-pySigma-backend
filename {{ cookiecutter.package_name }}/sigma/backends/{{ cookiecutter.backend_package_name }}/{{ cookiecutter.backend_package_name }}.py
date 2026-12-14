@@ -1,3 +1,13 @@
+# Documentation and resources for backend development:
+# * pySigma guide "Building a Backend": https://sigmahq-pysigma.readthedocs.io/en/latest/guides/building_backends.html
+# * TextQueryBackend reference (all class variables used below): https://sigmahq-pysigma.readthedocs.io/en/latest/reference/backends.html
+# * Processing pipelines guide: https://sigmahq-pysigma.readthedocs.io/en/latest/guides/processing_pipelines.html
+# * Plugin system (packaging, discovery by Sigma CLI): https://sigmahq-pysigma.readthedocs.io/en/latest/guides/plugin_system.html
+# * Sigma specification: https://sigmahq.io/sigma-specification/
+# * Sigma documentation on backends, incl. a list of existing backends as examples: https://sigmahq.io/docs/digging-deeper/backends.html
+# * SigmaHQ blog: https://blog.sigmahq.io/
+# * Questions: https://github.com/SigmaHQ/pySigma/discussions or the Sigma Discord https://discord.gg/kQQBn5W2z5
+
 from sigma.conditions import ConditionAND, ConditionItem, ConditionNOT, ConditionOR
 from sigma.conversion.base import TextQueryBackend
 from sigma.conversion.deferred import DeferredQueryExpression
@@ -19,7 +29,8 @@ class {{ cookiecutter.backend_class_name }}(TextQueryBackend):
 
     # TODO: change the token definitions according to the syntax. Delete these not supported by your backend.
     # See the pySigma documentation for further information:
-    # https://sigmahq-pysigma.readthedocs.io/en/latest/Backends.html
+    # * Guide: https://sigmahq-pysigma.readthedocs.io/en/latest/guides/building_backends.html#key-class-variables
+    # * Reference of all tokens: https://sigmahq-pysigma.readthedocs.io/en/latest/reference/backends.html#textquerybackend
 
     # Operator precedence: tuple of Condition{AND,OR,NOT} in order of precedence.
     # The backend generates grouping if required.
@@ -174,6 +185,12 @@ class {{ cookiecutter.backend_class_name }}(TextQueryBackend):
 
     # Correlations
     # TODO: delete everything to the correlation end marker if correlations aren't implemented
+    # Documentation of the correlation class variables below and their placeholders:
+    # https://sigmahq-pysigma.readthedocs.io/en/latest/reference/backends.html#textquerybackend
+    # pySigma correlation rule object model: https://sigmahq-pysigma.readthedocs.io/en/latest/reference/correlations.html
+    # Sigma correlation rules specification:
+    # https://sigmahq.io/sigma-specification/specification/sigma-correlation-rules-specification.html
+    # Sigma documentation on correlations: https://sigmahq.io/docs/meta/correlations.html
     correlation_methods: ClassVar[Dict[str, str]] = {
         "default": "Test correlation method",
     }
@@ -279,7 +296,8 @@ class {{ cookiecutter.backend_class_name }}(TextQueryBackend):
     ### Correlation end ###
 
     # TODO: implement custom methods for query elements not covered by the default backend base.
-    # Documentation: https://sigmahq-pysigma.readthedocs.io/en/latest/Backends.html
+    # Documentation: https://sigmahq-pysigma.readthedocs.io/en/latest/guides/building_backends.html#overriding-conversion-methods
+    # Output formats: https://sigmahq-pysigma.readthedocs.io/en/latest/guides/building_backends.html#implementing-output-formats
 
     {% if cookiecutter.additional_output_formats %}
     {% for format in cookiecutter.output_formats.split(",") %}

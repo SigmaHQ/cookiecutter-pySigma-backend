@@ -2,7 +2,7 @@
 [![Test](https://github.com/SigmaHQ/cookiecutter-pySigma-backend/actions/workflows/test.yml/badge.svg)](https://github.com/SigmaHQ/cookiecutter-pySigma-backend/actions/workflows/test.yml)
 
 [Cookiecutter](https://github.com/cookiecutter/cookiecutter) template for a
-[pySigma](https://github.com/SigmaHQ/pySigma) [backend](https://sigmahq-pysigma.readthedocs.io/en/latest/Backends.html).
+[pySigma](https://github.com/SigmaHQ/pySigma) [backend](https://sigmahq-pysigma.readthedocs.io/en/latest/guides/building_backends.html).
 
 ## Features
 
@@ -34,8 +34,8 @@ cookiecutter https://github.com/SigmaHQ/cookiecutter-pySigma-backend.git
 
 1. Define the tokens in the backend class.
 1. Implement required Sigma rule transformations (e.g. field mappings, value transformations) as [processing
-   pipeline](https://sigmahq-pysigma.readthedocs.io/en/latest/Processing_Pipelines.html#processing-pipeline)
-1. [Implement further code](https://sigmahq-pysigma.readthedocs.io/en/latest/Backends.html) required to implement output
+   pipeline](https://sigmahq-pysigma.readthedocs.io/en/latest/guides/processing_pipelines.html)
+1. [Implement further code](https://sigmahq-pysigma.readthedocs.io/en/latest/guides/building_backends.html) required to implement output
    in the backend targets query language.
 1. Implement tests to ensure correctness and quality.
 1. Remove pipelines directory if backend doesn't defines any pipelines.
